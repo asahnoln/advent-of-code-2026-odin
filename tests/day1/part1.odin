@@ -1,6 +1,9 @@
 package day1_test
 
+import "core:math"
 import "core:slice"
+import "core:strconv"
+import "core:strings"
 import "core:testing"
 import "src:day1"
 
@@ -86,4 +89,31 @@ example_find_3_most_commond_IDs :: proc(t: ^testing.T) {
 		43,
 		76,
 	}
+
+
+	got := day1.find_3_most_commond_IDs(ids)
+	defer delete(got)
+
+	want := []int{43, 57, 76}
+	testing.expectf(t, slice.equal(got, want), "got %v; want %v", got, want)
+}
+
+@(test)
+input :: proc(t: ^testing.T) {
+	inp := #load("../../inputs/day1-input.txt", string)
+	ls := strings.split_lines(inp)
+	defer delete(ls)
+
+	ids := make([]int, len(ls))
+	defer delete(ids)
+
+	for l, i in ls {
+		ids[i], _ = strconv.parse_int(l)
+	}
+
+	got := day1.find_3_most_commond_IDs(ids)
+	defer delete(got)
+
+	mul := math.prod(got)
+	testing.expect_value(t, mul, 136963232)
 }
