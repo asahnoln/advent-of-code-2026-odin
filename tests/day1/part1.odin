@@ -41,17 +41,17 @@ find_3_most_commond_IDs :: proc(t: ^testing.T) {
 		},
 		{
 			"repeating ids return the most common ids",
-			{1, 1, 2, 2, 3, 3, 4},
+			{1, 1, 1, 1, 2, 2, 2, 3, 3, 4},
 			{1, 2, 3}, //
 		},
 		{
 			"repeating ids return the most common ids",
-			{1, 2, 1, 4, 3, 2, 3},
+			{1, 2, 1, 4, 3, 1, 2, 1, 2, 3},
 			{1, 2, 3}, //
 		},
 		{
 			"repeating ids return the most common ids, with least common being in order met",
-			{1, 1, 2, 2, 4, 3},
+			{1, 1, 1, 2, 2, 4, 3},
 			{1, 2, 4}, //
 		},
 	}
@@ -94,7 +94,41 @@ example_find_3_most_commond_IDs :: proc(t: ^testing.T) {
 	got := day1.find_3_most_commond_IDs(ids)
 	defer delete(got)
 
-	want := []int{43, 57, 76}
+	want := []int{57, 43, 76}
+	testing.expectf(t, slice.equal(got, want), "got %v; want %v", got, want)
+}
+
+@(test)
+example_find_3_least_commond_IDs :: proc(t: ^testing.T) {
+	ids := []int {
+		57,
+		57,
+		55,
+		57,
+		76,
+		78,
+		57,
+		45,
+		43,
+		78,
+		43,
+		76,
+		43,
+		78,
+		57,
+		45,
+		57,
+		76,
+		43,
+		43,
+		76,
+	}
+
+
+	got := day1.find_3_least_commond_IDs(ids)
+	defer delete(got)
+
+	want := []int{55, 45, 78}
 	testing.expectf(t, slice.equal(got, want), "got %v; want %v", got, want)
 }
 
@@ -116,4 +150,25 @@ input :: proc(t: ^testing.T) {
 
 	mul := math.prod(got)
 	testing.expect_value(t, mul, 136963232)
+}
+
+@(test)
+input_least :: proc(t: ^testing.T) {
+	inp := #load("../../inputs/day1-input.txt", string)
+	ls := strings.split_lines(inp)
+	defer delete(ls)
+
+	ids := make([]int, len(ls) - 1)
+	defer delete(ids)
+
+	for l, i in ls {
+		if l == "" do continue
+		ids[i], _ = strconv.parse_int(l)
+	}
+
+	got := day1.find_3_least_commond_IDs(ids)
+	defer delete(got)
+
+	mul := math.prod(got)
+	testing.expect_value(t, mul, 482478000)
 }

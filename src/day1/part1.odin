@@ -2,7 +2,38 @@ package day1
 
 import "core:slice"
 
+N_ITEMS :: 3
+
 find_3_most_commond_IDs :: proc(ids: []int) -> []int {
+	entrs := sort_by_repeat(ids)
+	defer delete(entrs)
+
+	return n_items(entrs, N_ITEMS)
+}
+
+find_3_least_commond_IDs :: proc(ids: []int) -> []int {
+	entrs := sort_by_repeat(ids)
+	defer delete(entrs)
+
+	slice.reverse(entrs)
+	return n_items(entrs, N_ITEMS)
+}
+
+n_items :: proc(entrs: []slice.Map_Entry(int, int), n: int) -> []int {
+	res := make([dynamic]int)
+
+	for e, i in entrs {
+		if i > n - 1 {
+			break
+		}
+
+		append(&res, e.key)
+	}
+
+	return res[:]
+}
+
+sort_by_repeat :: proc(ids: []int) -> []slice.Map_Entry(int, int) {
 	if len(ids) == 0 {
 		return nil
 	}
@@ -16,7 +47,6 @@ find_3_most_commond_IDs :: proc(ids: []int) -> []int {
 
 	// TODO: Handle alloc err
 	entrs, _ := slice.map_entries(found)
-	defer delete(entrs)
 
 	slice.sort_by_cmp(entrs, proc(i, j: slice.Map_Entry(int, int)) -> slice.Ordering {
 		switch {
@@ -29,18 +59,5 @@ find_3_most_commond_IDs :: proc(ids: []int) -> []int {
 		return .Equal
 	})
 
-	res := make([dynamic]int)
-
-	for e, i in entrs {
-		if i > 2 {
-			break
-		}
-
-		append(&res, e.key)
-	}
-
-	slice.sort(res[:])
-
-	return res[:]
-
+	return entrs
 }
