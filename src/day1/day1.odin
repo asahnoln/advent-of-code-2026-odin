@@ -48,11 +48,11 @@ sort_by_repeat :: proc(ids: []int) -> []slice.Map_Entry(int, int) {
 	// TODO: Handle alloc err
 	entrs, _ := slice.map_entries(found)
 
-	slice.sort_by_cmp(entrs, proc(i, j: slice.Map_Entry(int, int)) -> slice.Ordering {
+	slice.reverse_sort_by_cmp(entrs, proc(i, j: slice.Map_Entry(int, int)) -> slice.Ordering {
 		switch {
-		case i.value < j.value:
-			return .Greater
 		case i.value > j.value:
+			return .Greater
+		case i.value < j.value:
 			return .Less
 		}
 
