@@ -5,20 +5,26 @@ import "core:slice"
 N_ITEMS :: 3
 
 find_3_most_commond_IDs :: proc(ids: []int) -> []int {
-	entrs := sort_by_repeat(ids)
-	defer delete(entrs)
-
-	return n_items(entrs, N_ITEMS)
+	return find_3_ids_base(ids)
 }
 
 find_3_least_commond_IDs :: proc(ids: []int) -> []int {
+	return find_3_ids_base(ids, true)
+}
+
+@(private)
+find_3_ids_base :: proc(ids: []int, reverse := false) -> []int {
 	entrs := sort_by_repeat(ids)
 	defer delete(entrs)
 
-	slice.reverse(entrs)
+	if reverse {
+		slice.reverse(entrs)
+	}
+
 	return n_items(entrs, N_ITEMS)
 }
 
+@(private)
 n_items :: proc(entrs: []slice.Map_Entry(int, int), n: int) -> []int {
 	res := make([dynamic]int)
 
@@ -33,6 +39,7 @@ n_items :: proc(entrs: []slice.Map_Entry(int, int), n: int) -> []int {
 	return res[:]
 }
 
+@(private)
 sort_by_repeat :: proc(ids: []int) -> []slice.Map_Entry(int, int) {
 	if len(ids) == 0 {
 		return nil
