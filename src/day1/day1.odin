@@ -21,22 +21,14 @@ find_3_ids_base :: proc(ids: []int, reverse := false) -> []int {
 		slice.reverse(entrs)
 	}
 
-	return n_items(entrs, N_ITEMS)
+	return n_ids(entrs, N_ITEMS)
 }
 
 @(private)
-n_items :: proc(entrs: []slice.Map_Entry(int, int), n: int) -> []int {
-	res := make([dynamic]int)
-
-	for e, i in entrs {
-		if i > n - 1 {
-			break
-		}
-
-		append(&res, e.key)
-	}
-
-	return res[:]
+n_ids :: proc(entrs: []slice.Map_Entry(int, int), n: int) -> []int {
+	return slice.mapper(entrs[:min(n, len(entrs))], proc(i: slice.Map_Entry(int, int)) -> int {
+		return i.key
+	})
 }
 
 @(private)
