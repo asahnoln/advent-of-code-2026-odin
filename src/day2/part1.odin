@@ -1,23 +1,16 @@
 package day2
 
 
-travel_length :: proc(p: string) -> int {
+travel_length :: proc(p: string) -> (l: int) {
 	ptrn := "roygbv"
-	p_pos := 0
 
-	i := 1
-	for {
-		defer i += 1
-
-		c := ptrn[i % len(ptrn)]
-
-		if c == p[p_pos] {
-			p_pos += 1
-			if p_pos == len(p) {
-				break
-			}
+	for pc in transmute([]byte)p {
+		c: byte
+		for pc != c {
+			l += 1
+			c = ptrn[l % len(ptrn)]
 		}
 	}
 
-	return i - 1
+	return l
 }
