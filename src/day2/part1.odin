@@ -1,10 +1,10 @@
 package day2
 
 
-travel_length :: proc(p: string) -> (l: int) {
+travel_length :: proc(p: []byte) -> (l: int) {
 	ptrn := "roygbv"
 
-	for pc in transmute([]byte)p {
+	for pc in p {
 		c: byte
 		for pc != c {
 			l += 1
