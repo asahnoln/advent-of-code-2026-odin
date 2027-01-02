@@ -1,5 +1,6 @@
 package day2
 
+import "core:slice"
 
 travel_length :: proc(p: []byte) -> (l: int) {
 	ptrn := "roygbv"
@@ -13,4 +14,37 @@ travel_length :: proc(p: []byte) -> (l: int) {
 	}
 
 	return l
+}
+
+cmp :: proc(i, j: byte) -> slice.Ordering {
+	x := char_to_power(i)
+	y := char_to_power(j)
+
+	switch {
+	case x < y:
+		return .Less
+	case x > y:
+		return .Greater
+	}
+
+	return .Equal
+}
+
+char_to_power :: proc(c: byte) -> (p: int) {
+	switch c {
+	case 'r':
+		p = 6
+	case 'v':
+		p = 5
+	case 'b':
+		p = 4
+	case 'g':
+		p = 3
+	case 'y':
+		p = 2
+	case 'o':
+		p = 1
+	}
+
+	return
 }
