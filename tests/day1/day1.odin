@@ -135,17 +135,21 @@ example_find_3_least_commond_IDs :: proc(t: ^testing.T) {
 }
 
 @(test)
+convert_ids :: proc(t: ^testing.T) {
+	got := day1.convert_ids(`1
+2
+3
+`)
+	defer delete(got)
+
+	want := []int{1, 2, 3}
+	testing.expectf(t, slice.equal(got, want), "got %v; want %v", got, want)
+}
+
+@(test)
 input :: proc(t: ^testing.T) {
-	inp := #load("../../inputs/day1-input.txt", string)
-	ls := strings.split_lines(inp)
-	defer delete(ls)
-
-	ids := make([]int, len(ls))
+	ids := day1.convert_ids(#load("../../inputs/day1-input.txt", string))
 	defer delete(ids)
-
-	for l, i in ls {
-		ids[i], _ = strconv.parse_int(l)
-	}
 
 	got := day1.find_3_most_commond_IDs(ids)
 	defer delete(got)

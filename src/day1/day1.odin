@@ -1,8 +1,22 @@
 package day1
 
 import "core:slice"
+import "core:strconv"
+import "core:strings"
 
 N_ITEMS :: 3
+
+convert_ids :: proc(ids: string) -> []int {
+	res := make([dynamic]int)
+	ids := ids
+	for l in strings.split_lines_iterator(&ids) {
+		i, _ := strconv.parse_int(l)
+		append(&res, i)
+	}
+
+
+	return res[:]
+}
 
 find_3_most_commond_IDs :: proc(ids: []int) -> []int {
 	return find_3_ids_base(ids)
